@@ -1,0 +1,9 @@
+customer_id,company_name,signup_date,company_size,industry,region
+c001,Northstar Labs,2024-01-12,51-200,Software,North America
+c002,Blue Finch Health,2024-02-08,201-500,Healthcare,North America
+c003,Atlas Grove,2024-02-21,11-50,Education,Europe
+c004,Harbor Supply Co,2024-03-03,501-1000,Retail,North America
+c005,Lumen Finance,2024-03-18,51-200,Financial Services,Europe
+c006,Solstice Studio,2024-04-02,1-10,Media,North America
+c007,Meridian Robotics,2024-04-24,201-500,Manufacturing,Asia Pacific
+c008,Terra Foods,2024-05-10,51-200,Food & Beverage,North America

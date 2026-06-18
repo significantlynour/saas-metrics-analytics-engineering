@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer account from the CRM source.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: signup_date
+        tests: [not_null]
+
+  - name: stg_subscriptions
+    description: One row per subscription contract.
+    columns:
+      - name: subscription_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'churned']
+      - name: billing_interval
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly', 'annual']
+
+  - name: stg_invoices
+    description: One row per issued invoice.
+    columns:
+      - name: invoice_id
+        tests: [not_null, unique]
+      - name: invoice_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['paid', 'open', 'uncollectible']
+
+  - name: stg_payments
+    description: One row per payment attempt.
+    columns:
+      - name: payment_id
+        tests: [not_null, unique]
+      - name: payment_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['succeeded', 'failed']
+
+  - name: stg_product_events
+    description: One row per customer product event.
+    columns:
+      - name: event_id
+        tests: [not_null, unique]
+
+  - name: stg_marketing_attribution
+    description: One row per customer acquisition attribution record.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+  - name: stg_support_tickets
+    description: One row per support ticket.
+    columns:
+      - name: ticket_id
+        tests: [not_null, unique]

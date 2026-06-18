@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_subscription_months
+    description: One row per subscription per reporting month with active and churned MRR.
+    columns:
+      - name: subscription_id
+        tests: [not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: month_start
+        tests: [not_null]
+
+  - name: int_customer_product_usage
+    description: One row per customer with product usage and activation signals.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+  - name: int_customer_support_summary
+    description: One row per customer with support burden metrics.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+  - name: int_customer_payments
+    description: One row per customer with invoicing and collection metrics.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]

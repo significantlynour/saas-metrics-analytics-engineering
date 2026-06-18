@@ -1,0 +1,11 @@
+payment_id,invoice_id,payment_date,amount,payment_status,payment_method
+p001,i001,2024-01-14,1200,succeeded,card
+p002,i002,2024-02-13,1200,succeeded,card
+p003,i003,2024-03-13,1800,succeeded,card
+p004,i004,2024-02-10,50400,succeeded,ach
+p005,i005,2024-02-25,900,succeeded,card
+p006,i007,2024-03-05,93600,succeeded,ach
+p007,i008,2024-03-20,43200,succeeded,ach
+p008,i009,2024-04-03,300,succeeded,card
+p009,i010,2024-05-03,300,succeeded,card
+p010,i011,2024-04-26,60000,succeeded,ach

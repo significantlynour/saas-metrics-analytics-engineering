@@ -1,0 +1,55 @@
+name: saas_metrics_analytics_engineering
+version: 1.0.0
+config-version: 2
+
+profile: saas_metrics_analytics_engineering
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: target
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  saas_metrics_analytics_engineering:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  saas_metrics_analytics_engineering:
+    +schema: raw
+    customers:
+      +column_types:
+        customer_id: varchar
+    subscriptions:
+      +column_types:
+        subscription_id: varchar
+        customer_id: varchar
+    invoices:
+      +column_types:
+        invoice_id: varchar
+        customer_id: varchar
+        subscription_id: varchar
+    payments:
+      +column_types:
+        payment_id: varchar
+        invoice_id: varchar
+    product_events:
+      +column_types:
+        event_id: varchar
+        customer_id: varchar
+    marketing_attribution:
+      +column_types:
+        customer_id: varchar
+    support_tickets:
+      +column_types:
+        ticket_id: varchar
+        customer_id: varchar

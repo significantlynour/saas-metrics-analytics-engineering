@@ -1,0 +1,9 @@
+customer_id,lead_source,campaign,acquisition_cost
+c001,organic,brand_search,800
+c002,paid_search,enterprise_pipeline,6200
+c003,content,analytics_templates,1400
+c004,partner,retail_data_summit,12000
+c005,paid_social,finance_ops,4800
+c006,organic,founder_referral,250
+c007,field_event,automation_expo,9500
+c008,content,saas_metrics_guide,1700
