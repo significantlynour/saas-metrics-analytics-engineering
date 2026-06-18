@@ -1,0 +1,15 @@
+event_id,customer_id,event_timestamp,event_name,user_id
+e001,c001,2024-01-12 10:03:00,workspace_created,u001
+e002,c001,2024-01-14 09:30:00,report_created,u001
+e003,c001,2024-03-20 13:04:00,dashboard_shared,u002
+e004,c002,2024-02-09 08:11:00,workspace_created,u003
+e005,c002,2024-02-15 15:45:00,api_key_created,u004
+e006,c003,2024-02-22 12:00:00,workspace_created,u005
+e007,c004,2024-03-05 11:21:00,workspace_created,u006
+e008,c004,2024-03-06 14:01:00,report_created,u007
+e009,c004,2024-03-08 16:18:00,dashboard_shared,u008
+e010,c005,2024-03-22 09:52:00,workspace_created,u009
+e011,c006,2024-04-05 10:35:00,workspace_created,u010
+e012,c007,2024-04-25 17:22:00,workspace_created,u011
+e013,c007,2024-05-01 10:00:00,api_key_created,u012
+e014,c008,2024-05-11 11:00:00,workspace_created,u013

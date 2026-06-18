@@ -1,0 +1,7 @@
+ticket_id,customer_id,created_at,resolved_at,priority,status
+t001,c001,2024-01-20 09:00:00,2024-01-20 15:00:00,medium,resolved
+t002,c002,2024-02-20 10:12:00,2024-02-21 11:30:00,high,resolved
+t003,c003,2024-08-10 14:00:00,2024-08-14 09:00:00,high,resolved
+t004,c004,2024-03-12 08:40:00,2024-03-12 12:00:00,low,resolved
+t005,c005,2024-10-08 13:00:00,2024-10-12 18:00:00,urgent,resolved
+t006,c008,2024-05-22 09:45:00,,medium,open

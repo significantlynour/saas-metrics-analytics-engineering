@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per customer enriched with acquisition attributes.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: acquisition_cost
+        tests:
+          - not_null
+
+  - name: fact_subscription_months
+    description: One row per subscription per month for recurring revenue reporting.
+    columns:
+      - name: subscription_id
+        tests: [not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: active_mrr
+        tests:
+          - not_null
+
+  - name: fact_invoices
+    description: One row per invoice, enriched with payment details where available.
+    columns:
+      - name: invoice_id
+        tests: [not_null, unique]
+      - name: amount
+        tests: [not_null]
+
+  - name: mart_revenue_metrics
+    description: One row per month with executive recurring revenue metrics.
+    columns:
+      - name: month_start
+        tests: [not_null, unique]
+      - name: ending_mrr
+        tests: [not_null]
+
+  - name: mart_customer_health
+    description: One row per customer with health classification and risk signals.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: customer_health_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['healthy', 'needs_activation', 'billing_risk', 'adoption_risk', 'churned']
+
+  - name: mart_retention_cohorts
+    description: One row per signup cohort and subscription month.
+    columns:
+      - name: signup_month
+        tests: [not_null]
+      - name: retention_rate
+        tests: [not_null]

@@ -1,0 +1,9 @@
+subscription_id,customer_id,plan_name,start_date,end_date,status,billing_interval,mrr
+s001,c001,Team,2024-01-12,,active,monthly,1200
+s002,c002,Business,2024-02-08,,active,annual,4200
+s003,c003,Team,2024-02-21,2024-08-31,churned,monthly,900
+s004,c004,Enterprise,2024-03-03,,active,annual,7800
+s005,c005,Business,2024-03-18,2024-11-30,churned,annual,3600
+s006,c006,Starter,2024-04-02,,active,monthly,300
+s007,c007,Business,2024-04-24,,active,annual,5000
+s008,c008,Team,2024-05-10,,active,monthly,1500
